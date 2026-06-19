@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">CineVault</span>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-btn active" data-section="home">Explorar</button>
+        <button class="nav-btn" data-section="favoritos">Favoritos <span id="fav-count" class="fav-badge">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="section-home" class="section active">
+
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">Descubra o próximo favorito</p>
+          <h1 class="hero-title">Seu universo<br /><em>cinematográfico</em></h1>
+
+          <form id="search-form" class="search-form" onsubmit="handleSearch(event)">
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar filme ou série..."
+              autocomplete="off"
+            />
+            <select id="type-filter" class="type-filter" onchange="handleSearch(null)">
+              <option value="multi">Todos</option>
+              <option value="movie">Filmes</option>
+              <option value="tv">Séries</option>
+            </select>
+            <button type="submit" class="search-btn">Buscar</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="results-area">
+        <div id="results-header" class="results-header hidden">
+          <h2 id="results-title" class="results-title"></h2>
+          <p id="results-meta" class="results-meta"></p>
+        </div>
+
+        <div id="cards-grid" class="cards-grid"></div>
+
+        <div id="loading-state" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Buscando...</p>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon">🎬</span>
+          <p>Digite algo para começar a explorar</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-favoritos" class="section">
+
+      <div class="fav-header">
+        <h2 class="section-title">Minha Lista</h2>
+        <p class="section-subtitle">Tudo que você salvou para assistir</p>
+
+        <div class="fav-filters">
+          <button class="filter-chip active" data-filter="todos" onclick="filtrarFavoritos('todos')">Todos</button>
+          <button class="filter-chip" data-filter="movie" onclick="filtrarFavoritos('movie')">Filmes</button>
+          <button class="filter-chip" data-filter="tv" onclick="filtrarFavoritos('tv')">Séries</button>
+        </div>
+
+        <div id="fav-stats" class="fav-stats"></div>
+      </div>
+
+      <div id="fav-grid" class="cards-grid"></div>
+
+      <div id="fav-empty" class="empty-state hidden">
+        <span class="empty-icon">🌟</span>
+        <p>Nenhum favorito ainda.<br/>Explore e adicione filmes e séries!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="fecharModal(event)">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" onclick="fecharModal(null)">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/classes.js"></script>
+  <script src="js/funcoes.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
